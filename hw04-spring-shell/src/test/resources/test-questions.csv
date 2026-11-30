@@ -1,0 +1,3 @@
+# question;answer%isCorrect|answer%isCorrect
+Is it a test?;Yes%true|No%false
+How many answers are here?;One%false|Two%false|Three%true
