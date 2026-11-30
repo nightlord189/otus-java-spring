@@ -1,8 +1,10 @@
 package ru.otus.hw.service;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import ru.otus.hw.dao.QuestionDao;
 import ru.otus.hw.domain.Answer;
 import ru.otus.hw.domain.Question;
@@ -14,24 +16,23 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 @DisplayName("TestServiceImpl")
+@SpringBootTest(classes = TestServiceImpl.class)
 class TestServiceImplTest {
 
+    @MockitoBean
     private LocalizedIOService ioService;
 
+    @MockitoBean
     private QuestionDao questionDao;
 
-    private TestServiceImpl testService;
+    @MockitoBean
+    private QuestionConverter questionConverter;
 
-    @BeforeEach
-    void setUp() {
-        ioService = mock(LocalizedIOService.class);
-        questionDao = mock(QuestionDao.class);
-        testService = new TestServiceImpl(ioService, questionDao, mock(QuestionConverter.class));
-    }
+    @Autowired
+    private TestServiceImpl testService;
 
     @DisplayName("should count only right answers of the student")
     @Test
